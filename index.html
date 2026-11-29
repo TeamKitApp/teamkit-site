@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TeamKit — Everything your team needs, in one link</title>
-<meta name="description" content="TeamKit builds a private, phone-ready app for your team's season, trip or event: schedule, hotel, fields, food, contacts and packing list in one link.">
-<meta property="og:title" content="TeamKit — Everything your team needs, in one link">
+<title>TeamTrvl — Everything your team needs, in one link</title>
+<meta name="description" content="TeamTrvl builds a private, phone-ready app for your team's season, trip or event: schedule, hotel, fields, food, contacts and packing list in one link.">
+<meta property="og:title" content="TeamTrvl — Everything your team needs, in one link">
 <meta property="og:description" content="A private, phone-ready app for your team's season, trip or event. You send the details, we build it.">
-<meta property="og:url" content="https://teamkitapp.com/">
+<meta property="og:url" content="https://teamtrvl.com/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#14213D">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -170,7 +170,7 @@
 
 <header>
   <div class="wrap nav">
-    <a href="#top" aria-label="TeamKit home"><img src="logo.svg" alt="TeamKit"></a>
+    <a href="#top" aria-label="TeamTrvl home"><img src="logo.svg" alt="TeamTrvl"></a>
     <nav class="nav-links">
       <a href="#demo">Live demo</a>
       <a href="#how">How it works</a>
@@ -203,9 +203,9 @@
             <svg width="70" height="34" viewBox="0 0 70 34" fill="none"><path d="M3 6c18 2 38 9 58 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M50 27l11 1.5-4-10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <span class="live-badge"><span class="live-dot"></span>Live demo</span>
-          <div class="phone" aria-label="Live, working sample TeamKit app">
+          <div class="phone" aria-label="Live, working sample TeamTrvl app">
             <div class="phone-screen">
-              <iframe src="demo/" title="Live sample TeamKit app: Thunder 12U Baseball" loading="lazy"></iframe>
+              <iframe src="demo/" title="Live sample TeamTrvl app: Thunder 12U Baseball" loading="lazy"></iframe>
             </div>
           </div>
           <div class="tap-hint" aria-hidden="true">👆 Tap the tabs to explore</div>
@@ -344,7 +344,7 @@
         <h2>Tell us about your team</h2>
         <p class="lede">A few details are all we need to start. We'll reply within one business day with next steps.</p>
         <div class="contact-points">
-          <span>Prefer email? <a href="mailto:tony@teamkitapp.com">tony@teamkitapp.com</a></span>
+          <span>Prefer email? <a href="mailto:tony@teamtrvl.com">tony@teamtrvl.com</a></span>
         </div>
       </div>
 
@@ -380,8 +380,8 @@
 
 <footer>
   <div class="wrap foot">
-    <img src="logo-white.svg" alt="TeamKit">
-    <span>© <span id="yr">2026</span> TeamKit · <a href="privacy/">Privacy</a> · <a href="mailto:tony@teamkitapp.com">tony@teamkitapp.com</a></span>
+    <img src="logo-white.svg" alt="TeamTrvl">
+    <span>© <span id="yr">2026</span> TeamTrvl · <a href="privacy/">Privacy</a> · <a href="mailto:tony@teamtrvl.com">tony@teamtrvl.com</a></span>
   </div>
 </footer>
 
@@ -390,7 +390,7 @@
    Paste your Apps Script web app URL between the quotes.
    Until it's set, the form opens an email to you instead. */
 const INQUIRY_URL = "https://script.google.com/macros/s/AKfycbyzdIlGaFl9G0-znepUCNbi2xy0gvCw-qEC-v2-l6I2aheEnBaPK8jGCaezNKvip-hzUQ/exec";
-const CONTACT_EMAIL = "tony@teamkitapp.com";
+const CONTACT_EMAIL = "tony@teamtrvl.com";
 /* ============================ */
 
 document.getElementById('yr').textContent = new Date().getFullYear();
@@ -426,7 +426,7 @@ form.addEventListener('submit', async (e) => {
 
   if (!INQUIRY_URL) {
     const body = Object.entries(data).map(([k,v]) => `${k}: ${v}`).join('\n');
-    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('TeamKit inquiry: ' + data.org)}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('TeamTrvl inquiry: ' + data.org)}&body=${encodeURIComponent(body)}`;
     return;
   }
 
