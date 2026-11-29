@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b3d91">
-<title>TeamKit</title>
+<title>TeamTrvl</title>
 <style>
   :root{
     --p:#0b3d91; --a:#f5a623;
@@ -108,7 +108,7 @@
 
 <script>
 /* =====================================================================
-   TEAMKIT DATA — this is the only section that changes for each client.
+   TEAMTRVL DATA — this is the only section that changes for each client.
    Times are local event time, 24-hour format ("18:30").
    ===================================================================== */
 const TRIP = {
@@ -176,7 +176,7 @@ const TRIP = {
     { label:"Frisco weather",      url:"https://weather.com" }
   ]
 };
-/* ===================== END TEAMKIT DATA ===================== */
+/* ===================== END TEAMTRVL DATA ===================== */
 
 
 /* ---------- App (no changes needed below) ---------- */
@@ -186,7 +186,7 @@ const TRIP = {
   document.documentElement.style.setProperty('--p', B.primary || '#0b3d91');
   document.documentElement.style.setProperty('--a', B.accent || '#f5a623');
   document.querySelector('meta[name="theme-color"]').content = B.primary || '#0b3d91';
-  document.title = (B.teamName || 'TeamKit') + ' · ' + (B.eventName || '');
+  document.title = (B.teamName || 'TeamTrvl') + ' · ' + (B.eventName || '');
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
@@ -285,7 +285,7 @@ const TRIP = {
       (f.link ? '<a class="btn ghost" href="' + esc(f.link) + '" target="_blank" rel="noopener">Menu</a>' : '') + '</div></div>').join('') : '<div class="empty">Nothing here yet.</div>') + '</div>';
   }
 
-  const PACK_KEY = 'teamkit-pack-' + (B.teamName||'') + (TRIP.dates.start||'');
+  const PACK_KEY = 'teamtrvl-pack-' + (B.teamName||'') + (TRIP.dates.start||'');
   function getPack(){ try { return JSON.parse(localStorage.getItem(PACK_KEY) || '[]'); } catch(e){ return window.__pack || []; } }
   function setPack(v){ window.__pack = v; try { localStorage.setItem(PACK_KEY, JSON.stringify(v)); } catch(e){} }
 
@@ -336,12 +336,12 @@ const TRIP = {
   function downloadICS(){
     const f = d => d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + 'T' + String(d.getHours()).padStart(2,'0') + String(d.getMinutes()).padStart(2,'0') + '00';
     const clean = s => String(s||'').replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n');
-    const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TeamKit//EN','CALSCALE:GREGORIAN'];
+    const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TeamTrvl//EN','CALSCALE:GREGORIAN'];
     events.forEach(e => {
       const pl = placeById(e.place);
       const loc = pl ? pl.name + ', ' + pl.address : (e.place || '');
       const desc = [e.opponent ? 'vs ' + e.opponent : '', e.uniform ? 'Uniform: ' + e.uniform : '', e.details || ''].filter(Boolean).join('\n');
-      lines.push('BEGIN:VEVENT','UID:teamkit-' + e.i + '-' + f(e.s) + '@teamkit','DTSTAMP:' + f(new Date()),'DTSTART:' + f(e.s),'DTEND:' + f(e.en),
+      lines.push('BEGIN:VEVENT','UID:teamtrvl-' + e.i + '-' + f(e.s) + '@teamtrvl.com','DTSTAMP:' + f(new Date()),'DTSTART:' + f(e.s),'DTEND:' + f(e.en),
         'SUMMARY:' + clean((B.teamName ? B.teamName + ': ' : '') + e.title),'LOCATION:' + clean(loc),'DESCRIPTION:' + clean(desc),'END:VEVENT');
     });
     lines.push('END:VCALENDAR');
@@ -364,9 +364,9 @@ const TRIP = {
   function render(){
     const r = (location.hash || '#home').slice(1);
     const page = pages[r] ? r : 'home';
-    $app.innerHTML = pages[page]() + '<footer>Made with TeamKit' + (window.TEAMKIT_LOCK_KEY ? ' · <a href="#" id="lockdev">Lock this device</a>' : '') + '</footer>';
+    $app.innerHTML = pages[page]() + '<footer>Made with TeamTrvl' + (window.TEAMTRVL_LOCK_KEY ? ' · <a href="#" id="lockdev">Lock this device</a>' : '') + '</footer>';
     const lk = document.getElementById('lockdev');
-    if (lk) lk.onclick = ev => { ev.preventDefault(); try { localStorage.removeItem(window.TEAMKIT_LOCK_KEY); } catch(e){} location.reload(); };
+    if (lk) lk.onclick = ev => { ev.preventDefault(); try { localStorage.removeItem(window.TEAMTRVL_LOCK_KEY); } catch(e){} location.reload(); };
     $nav.innerHTML = Object.keys(pages).map(k => '<a href="#' + k + '" class="' + (k===page?'on':'') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + icons[k] + '</svg>' + labels[k] + '</a>').join('');
     const ics = document.getElementById('ics'); if (ics) ics.onclick = downloadICS;
     document.querySelectorAll('.check').forEach(el => el.onclick = () => {
