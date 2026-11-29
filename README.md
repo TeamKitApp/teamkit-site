@@ -1,2 +1,2 @@
-# teamkit-site
-TeamKit public website – teamkitapp.com
+# TeamTrvl site
+TeamTrvl public website – teamtrvl.com
